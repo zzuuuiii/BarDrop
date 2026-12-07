@@ -4,8 +4,8 @@
 #     scripts/sign_app.sh pfad/BarDrop.app
 #
 # Warum: Ad hoc erkennt macOS die App am Fingerabdruck ihres Codes. Jede neue Fassung ist für
-# macOS eine andere App und fragt Freigaben wie den Zugriff auf den Schreibtisch neu ab (bei
-# Johann nach jedem Update, sogar doppelt). Mit einem festen Zertifikat erkennt macOS die App
+# macOS eine andere App und fragt Freigaben wie den Zugriff auf den Schreibtisch neu ab (zum Beispiel
+# nach jedem Update). Mit einem festen Zertifikat erkennt macOS die App
 # an der Unterschrift und behält die Freigaben über Updates.
 #
 # Woher das Zertifikat kommt (der Reihe nach):

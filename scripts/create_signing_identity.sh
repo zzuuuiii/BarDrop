@@ -1,5 +1,5 @@
 #!/bin/bash
-# Legt das feste Signatur-Zertifikat „BarDrop Signatur“ an (einmal, nur auf Johanns Mac) oder
+# Legt das feste Signatur-Zertifikat „BarDrop Signatur“ an (einmal, nur auf dem eigenen Mac) oder
 # importiert eine vorhandene .p12 auf einem weiteren Mac.
 #
 #     scripts/create_signing_identity.sh              # neu anlegen

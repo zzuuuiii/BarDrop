@@ -187,7 +187,7 @@
 * **Improved:** Files for which Quick Look can’t make a preview, such as links, are no longer asked for a preview again and again
 
 ## 1.31.0-beta.3
-* The action bar has no line above it anymore: items simply disappear under the bar
+* The action bar has no line above it anymore: items disappear under the bar
 * Plugins: errors show the file and line in the script (for example “TypeError: … (main.js:4)”), and all messages of the plugin interface are in English and German
 * Plugins: Pause and Cancel also stop programs that a plugin’s program started itself
 * Plugins: output of programs is split into lines separately for stdout and stderr, so lines no longer get mixed up
@@ -400,7 +400,7 @@ Everything since 1.29.0:
 * Introduction pages: Welcome (how it works, language, screen edge, open at login), Drop and Drag Out (one short exercise each), Shortcut (try the shortcut, the most important keys) and Discover More (action bar, stacks, convert, pin, cleanup with the current setting, Settings)
 * Back and Continue at the bottom; any step can also be opened from the sidebar
 * Versions read “1.30.0 Beta 7” everywhere in the app and in the titles of new GitHub releases
-* All texts checked in English and German; both languages say the same, glossary in docs/GLOSSARY.md
+* All texts checked in English and German; both languages say the same
 * About BarDrop: automatic updates are described with the two-day wait; with automatic updates off, an available version no longer claims to install by itself
 * Reset all settings: the dialog mentions that beta versions are kept
 * Items: deletion of stored copies, images, links and text 15 minutes after dragging out or an action is described; ⌘Z brings them back within 15 minutes
@@ -450,7 +450,7 @@ Everything since 1.29.0:
 * New introduction: a calmer welcome, the three steps to try, and one page with everything else BarDrop can do
 * Short choices sit right in the row as a switch (for example edge, sort order, title, animation, language); longer lists still open a menu
 * Keyboard: the shortcuts you need all the time first, the rest under “More”, with keys shown as small key caps; a light tap when you change the shortcut
-* Two rows are always available; the switch is gone, an empty bottom row simply isn’t shown
+* Two rows are always available; the switch is gone, an empty bottom row isn’t shown
 * Web images keep their original format when “Save web images as PNG or JPEG” is off
 * Items that are still loading show up right away as a tile with a spinner
 * Show in Finder shows the original file, also when the shelf holds a copy
@@ -621,7 +621,7 @@ Everything since 1.28.0:
 * Two rows: drag an action into the top or bottom row, up to five per row; a full row passes its last action on
 * The shelf redraws right away when content arrives late (web images, large files, iCloud) instead of only after reopening
 * Longer introduction: three tips on actions, keeping things tidy and settings, plus a language switch on the first page
-* New preview animation in the README: three captioned steps, seamless loop
+* New preview animation in the README: three captioned steps, looping
 
 ## 1.16.0
 * English by default, German selectable in Settings → General; all texts reviewed and clarified in both languages
@@ -779,7 +779,7 @@ Everything since 1.28.0:
 
 ## 1.3.1
 * The shelf stays round while disappearing
-* Preview animation shows dropping and dragging out into another app, looping seamlessly
+* Preview animation shows dropping and dragging out into another app, looping
 
 ## 1.3.0
 * Fixed dragging out into other apps, more reliable dropping

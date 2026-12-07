@@ -62,7 +62,7 @@ def main(out):
     def c(rgb): return "extended-srgb:" + ",".join(f"{v / 255:.5f}" for v in rgb) + ",1.00000"
     doc = {
         # Hintergrund wie bei Apples eigenen Symbolen: hell weiß, dunkel dunkelgrau. So ist nur die
-        # schwarze Ablage am Rand das Logo (Johann 2026-11-20)
+        # schwarze Ablage am Rand das Logo
         "fill-specializations": [
             {"value": {"linear-gradient": [c((255, 255, 255)), c((232, 233, 237))]}},
             {"appearance": "dark", "value": {"linear-gradient": [c((58, 58, 62)), c((30, 30, 33))]}},

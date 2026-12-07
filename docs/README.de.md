@@ -39,21 +39,15 @@
 
 ## So funktioniert es
 
-1. **Datei ziehen.** Am Bildschirmrand wölbt sich ein flacher schwarzer Streifen heraus.
-2. **Darüber halten.** Die Ablage öffnet sich mit einem leichten Impuls auf dem Trackpad. Loslassen, fertig.
-3. **Später.** Zeiger an den Rand, die Ablage geht auf, Datei herausziehen und in jede App ablegen.
+Zieh eine Datei zum Bildschirmrand, dort wölbt sich ein flacher schwarzer Streifen heraus. Halte sie darüber, bis sich die Ablage mit einem leichten Impuls auf dem Trackpad öffnet, und lass los.
+
+Später Zeiger an den Rand, die Ablage geht auf, die Datei lässt sich in jede App herausziehen.
 
 Bilder aus dem Browser, Links und Text funktionieren genauso wie Dateien. Beim ersten Start zeigt eine kurze Einführung jeden Schritt zum Mitmachen.
 
-## Was BarDrop kann
+## Was es kann
 
-* **Immer zur Hand.** Die Ablage wartet unsichtbar am Bildschirmrand und geht auf, wenn du sie brauchst.
-* **Nimmt alles.** Dateien, Ordner, Bilder aus dem Web, Links und Text.
-* **Schickt es weiter.** Objekte auf AirDrop, Mail, einen Ordner oder den Papierkorb in der Aktionsleiste ziehen.
-* **Wandelt per Rechtsklick um.** Bilder, PDF-Seiten, Audio und Video, nur mit dem, was macOS mitbringt.
-* **Verzeiht Fehler.** Aus Versehen entfernt oder in den Papierkorb gelegt? `⌘Z` holt es zurück.
-* **Fühlt sich an wie der Finder.** Dieselben Tasten, Übersicht, Stapel und Ordner.
-* **Kostenlos und privat.** Kein Konto, kein Tracking, der Code ist offen.
+Die Ablage wartet unsichtbar am Bildschirmrand und nimmt Dateien, Ordner, Bilder aus dem Web, Links und Text. Aus der Aktionsleiste geht es weiter an AirDrop, Mail, einen Ordner oder den Papierkorb, und per Rechtsklick wandelst du Bilder, PDF-Seiten, Audio und Video um, nur mit dem, was macOS mitbringt. Aus Versehen entfernt? `⌘Z` holt es zurück. Tasten, Übersicht, Stapel und Ordner funktionieren wie im Finder. Es gibt kein Konto und kein Tracking.
 
 ## Installation
 
@@ -198,35 +192,6 @@ Die Ablage speichert ihren Inhalt in `shelf.json`. Damit ein Update nie Einträg
 
 * **Neue Felder** in `ShelfFile` oder `ShelfEntry` sind optional (`var feld: Typ?`) oder werden in einem eigenen `init(from:)` mit `decodeIfPresent(…) ?? Standardwert` gelesen. Ein Vorgabewert wie `= Date()` genügt nicht: Der vom Compiler erzeugte Decoder verlangt das Feld trotzdem, und alte Einträge wären unlesbar.
 * **Pro Release eine Fixture:** `Tests/Fixtures/shelf-<Version>.json` ist eine `shelf.json` dieser Version. Darin steht `__ROOT__` statt des Benutzerordners, und die Ablage selbst liegt unter `__ROOT__/Support/BarDrop` (statt `~/Library/Application Support/BarDrop`). `FixtureTests` lädt alle Fixtures und schlägt fehl, sobald ein Eintrag unlesbar wird oder verloren geht.
-
-<details>
-<summary><b>Projektaufbau</b></summary>
-
-| Datei | Aufgabe |
-|---|---|
-| `EdgeController.swift`, `EdgeLogic.swift` | Erkennen von Zeiger und Ziehen, Entscheidung über die Stufen |
-| `ShelfPanel.swift`, `ShelfViews.swift`, `TileGridLayout.swift`, `EdgeBlobShape.swift` | Fenster, Oberfläche und Form der Ablage |
-| `EdgeTear.swift`, `ShelfGlassWindow.swift` | Ablage vom Rand abziehen, schweben, zurück an den Rand, Glas |
-| `ShelfStore.swift` | Inhalt, Speicherung, Widerrufen |
-| `ContentImporter.swift`, `ImageNormalizer.swift`, `CloudFiles.swift`, `FileSanitizer.swift` | Dateien, Bilder aus dem Web, Links und Text übernehmen |
-| `DragExport.swift`, `DragSource.swift` | Herausziehen |
-| `ShelfActions.swift`, `ActionBar.swift`, `QuickActions.swift`, `ShortcutRunner.swift` | Auswahl, Menüs, Aktionsleiste, Kurzbefehle als Aktionen |
-| `FolderBrowser.swift` | Inhalt von Ordnern in der Ablage |
-| `AppActivation.swift`, `SettingsFocusReturn.swift` | Tastaturfokus zwischen Ablage, Übersicht und Einstellungen |
-| `SettingsWindow.swift`, `SettingsView.swift`, `SettingsStyle.swift`, `AppSettings.swift` | Einstellungen |
-| `L10n.swift` | Englische und deutsche Texte |
-| `Onboarding.swift` | Einführung beim ersten Start |
-| `IntroDemo.swift` | Szenen der Einführung: die echte Ablage im Vorführmodus |
-| `Updater.swift`, `ReleaseNotes.swift` | Updates und Änderungen von GitHub |
-| `ScreenshotWatcher.swift`, `AirDropWatcher.swift`, `FolderAccess.swift` | Bildschirmfotos und AirDrop-Dateien in die Ablage, fehlender Ordnerzugriff |
-| `ClipboardHistory.swift` | Verlauf der Zwischenablage |
-| `Cloud/` | Cloud-Dienste: Anmelden, Hochladen, Links, Ordner „BarDrop Share“ |
-| `Diagnostics.swift`, `FocusDiagnostics.swift`, `FramePacer.swift`, `ShelfSnapshots.swift` | Diagnoseprotokoll (Beta-Versionen): Abläufe, Flüssigkeit, und Bilder der Ablage nur, wenn man den Ordner `Bilder` selbst anlegt |
-| `Plugins/` | Plugins: installieren, Rechte, ausführen |
-| `Tests/` | Automatische Tests |
-| `scripts/` | Bauen, DMG, App-Symbol, Vorschau, Plugins prüfen und veröffentlichen |
-
-</details>
 
 </details>
 

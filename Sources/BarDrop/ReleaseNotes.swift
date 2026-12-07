@@ -94,7 +94,7 @@ final class ReleaseNotes: ObservableObject {
             let beta = (json["prerelease"] as? Bool) == true
             // Zweisprachige Releases (1.16 bis 1.31.0 Beta 11): Englisch oben, Deutsch nach der
             // Marke <!-- de -->. Ältere Releases sind nur deutsch (Englisch kommt dann aus dem
-            // Änderungsprotokoll), neuere nur englisch (docs/CHANGELOG-STYLE.md)
+            // Änderungsprotokoll), neuere nur englisch
             let parts = body.components(separatedBy: germanMarker)
             if parts.count > 1 {
                 return Entry(version: version, date: date, notesEnglish: cleanNotes(parts[0]),

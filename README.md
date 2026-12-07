@@ -39,21 +39,15 @@
 
 ## How it works
 
-1. **Drag a file.** A thin black strip curves out of the screen edge.
-2. **Hold it there.** The shelf opens with a light tap on the trackpad. Let go, done.
-3. **Later.** Move the pointer to the edge, the shelf opens, drag the file out into any app.
+Drag a file toward the screen edge and a thin black strip curves out. Hold the file there until the shelf opens (you feel a light tap on the trackpad) and let go.
+
+Later, move the pointer to the edge, the shelf opens, and you drag the file out into any app.
 
 Images from the browser, links and text work just like files. On first launch a short introduction walks you through each step.
 
-## What BarDrop does
+## What it does
 
-* **Always at hand.** The shelf hides at the edge of your screen and opens when you need it.
-* **Takes anything.** Files, folders, images from the web, links and text.
-* **Sends it on.** Drop items on AirDrop, Mail, a folder or the Trash in the action bar.
-* **Converts with a right-click.** Images, PDF pages, audio and video, using only what macOS includes.
-* **Forgives mistakes.** Removed something or moved it to the Trash? `⌘Z` brings it back.
-* **Feels like the Finder.** The same shortcuts, Quick Look, stacks and folders.
-* **Free and private.** No account, no tracking, and the code is open.
+The shelf hides at the edge of your screen and takes files, folders, images from the web, links and text. From the action bar you can send items on to AirDrop, Mail, a folder or the Trash, and a right-click converts images, PDF pages, audio and video with what macOS already includes. Removed something by accident? `⌘Z` brings it back. Shortcuts, Quick Look, stacks and folders work like in the Finder. There is no account and no tracking.
 
 ## Installation
 
@@ -198,35 +192,6 @@ The shelf stores its contents in `shelf.json`. So that an update never loses ite
 
 * **New fields** in `ShelfFile` or `ShelfEntry` are optional (`var field: Type?`) or are read in a custom `init(from:)` with `decodeIfPresent(…) ?? default`. A default value like `= Date()` is not enough: the decoder the compiler generates still requires the field, and older items would become unreadable.
 * **One fixture per release:** `Tests/Fixtures/shelf-<version>.json` is a `shelf.json` of that version, with `__ROOT__` in place of the home folder and the shelf itself under `__ROOT__/Support/BarDrop` (instead of `~/Library/Application Support/BarDrop`). `FixtureTests` loads every fixture and fails as soon as an item becomes unreadable or gets lost.
-
-<details>
-<summary><b>Project layout</b></summary>
-
-| File | Purpose |
-|---|---|
-| `EdgeController.swift`, `EdgeLogic.swift` | Detects the pointer and drags, decides which stage to show |
-| `ShelfPanel.swift`, `ShelfViews.swift`, `TileGridLayout.swift`, `EdgeBlobShape.swift` | Window, interface and shape of the shelf |
-| `EdgeTear.swift`, `ShelfGlassWindow.swift` | Pulling the shelf off the edge, floating, going back to the edge, glass |
-| `ShelfStore.swift` | Contents, storage, undo |
-| `ContentImporter.swift`, `ImageNormalizer.swift`, `CloudFiles.swift`, `FileSanitizer.swift` | Taking in files, images from the web, links and text |
-| `DragExport.swift`, `DragSource.swift` | Dragging out |
-| `ShelfActions.swift`, `ActionBar.swift`, `QuickActions.swift`, `ShortcutRunner.swift` | Selection, menus, action bar, shortcuts as actions |
-| `FolderBrowser.swift` | Folder contents shown in the shelf |
-| `AppActivation.swift`, `SettingsFocusReturn.swift` | Keyboard focus between shelf, Quick Look and Settings |
-| `SettingsWindow.swift`, `SettingsView.swift`, `SettingsStyle.swift`, `AppSettings.swift` | Settings |
-| `L10n.swift` | English and German texts |
-| `Onboarding.swift` | Introduction on first launch |
-| `IntroDemo.swift` | Scenes of the introduction: the real shelf in demo mode |
-| `Updater.swift`, `ReleaseNotes.swift` | Updates and release notes from GitHub |
-| `ScreenshotWatcher.swift`, `AirDropWatcher.swift`, `FolderAccess.swift` | Screenshots and AirDrop files into the shelf, missing folder access |
-| `ClipboardHistory.swift` | Clipboard history |
-| `Cloud/` | Cloud services: sign-in, upload, links, the “BarDrop Share” folder |
-| `Diagnostics.swift`, `FocusDiagnostics.swift`, `FramePacer.swift`, `ShelfSnapshots.swift` | Diagnostic log (beta versions): events, smoothness, and pictures of the shelf only if you create the folder `Bilder` yourself |
-| `Plugins/` | Plugins: installing, permissions, running |
-| `Tests/` | Automated tests |
-| `scripts/` | Build, DMG, app icon, preview, checking and publishing plugins |
-
-</details>
 
 </details>
 

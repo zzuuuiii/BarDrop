@@ -403,7 +403,7 @@ final class PluginTests: XCTestCase {
         let json = #"""
         {"schema": 1, "plugins": [
           {"id": "a.b.c", "version": "1.0.0", "name": {"en": "A"}, "url": "https://x/a.bdrop", "sha256": "00",
-           "size": 4812, "category": "links", "author": "Johann", "permissions": ["network"],
+           "size": 4812, "category": "links", "author": "someone", "permissions": ["network"],
            "tools": ["mytool"], "updated": "2026-10-22", "future": "unbekannt"},
           {"id": "d.e.f", "version": "1.0.0", "name": {"en": "D"}, "url": "https://x/d.bdrop", "sha256": "00"}
         ]}

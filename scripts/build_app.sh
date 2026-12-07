@@ -44,20 +44,21 @@ scripts/build_plugin_icons.sh "$APP_DIR" arm64 x86_64
 scripts/sign_app.sh "$APP_DIR"
 
 echo "==> Erzeuge DMG"
-# Installationsfenster mit Hintergrund und Pfeil (dmgbuild schreibt die Anordnung
-# direkt, ohne den Finder fernzusteuern). Fällt das aus, gibt es die schlichte Variante.
-tiffutil -cathidpicheck Resources/dmg-background.png Resources/dmg-background@2x.png \
-  -out "$OUT/dmg-background.tiff" >/dev/null
-if python3 -m venv "$OUT/venv" && "$OUT/venv/bin/pip" install --quiet dmgbuild; then
-  "$OUT/venv/bin/dmgbuild" -s scripts/dmg_settings.py \
-    -D app="$APP_DIR" -D background="$OUT/dmg-background.tiff" \
+# Installationsfenster mit Pfeil und Hinweis zum ersten Start (Gestaltung in dmg/, gleich für alle Apps).
+# dmgbuild schreibt die Anordnung direkt, ohne den Finder fernzusteuern. Fällt das aus, gibt es die schlichte Variante.
+DMGBUILD=$(command -v dmgbuild || true)
+if [ -z "$DMGBUILD" ] && python3 -m venv "$OUT/venv" && "$OUT/venv/bin/pip" install --quiet dmgbuild; then
+  DMGBUILD="$OUT/venv/bin/dmgbuild"
+fi
+if [ -n "$DMGBUILD" ]; then
+  "$DMGBUILD" -s dmg/settings.py -D app="$APP_DIR" -D filesystem=HFS+ -D format=UDZO \
     "$APP" "$OUT/$APP.dmg"
 else
   echo "::warning::dmgbuild nicht verfügbar, schlichtes DMG"
   STAGE="$OUT/dmg"
   mkdir -p "$STAGE"
   cp -R "$APP_DIR" "$STAGE/"
-  ln -s /Applications "$STAGE/Programme"
+  ln -s /Applications "$STAGE/Applications"
   hdiutil create -volname "$APP" -srcfolder "$STAGE" -ov -format UDZO "$OUT/$APP.dmg"
 fi
 

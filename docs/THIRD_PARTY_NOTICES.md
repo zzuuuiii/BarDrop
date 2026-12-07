@@ -41,7 +41,3 @@ SOFTWARE.
 ## Design references
 
 [Alcove](https://tryalcove.com) and [Klack](https://tryklack.com) served as references for look and interaction. No code comes from them. BarDrop is not affiliated with any of these projects; all names belong to their respective owners.
-
-## Font in the installer window
-
-The DMG background (`Resources/dmg-background*.png`) was set in the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License 1.1). The font itself is not included.
